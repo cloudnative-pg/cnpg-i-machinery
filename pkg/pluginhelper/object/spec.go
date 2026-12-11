@@ -23,7 +23,6 @@ import (
 	"errors"
 
 	corev1 "k8s.io/api/core/v1"
-	"k8s.io/utils/ptr"
 )
 
 const (
@@ -138,7 +137,7 @@ func InjectPluginInitContainerSidecarSpec(
 ) error {
 	fetcher := func(spec *corev1.PodSpec, sidecar *corev1.Container) *[]corev1.Container {
 		// ensure the sidecar has the correct restartPolicy
-		sidecar.RestartPolicy = ptr.To(corev1.ContainerRestartPolicyAlways)
+		sidecar.RestartPolicy = new(corev1.ContainerRestartPolicyAlways)
 
 		if spec.InitContainers == nil {
 			spec.InitContainers = []corev1.Container{}
