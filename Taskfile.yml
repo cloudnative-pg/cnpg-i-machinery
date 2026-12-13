@@ -22,7 +22,7 @@ tasks:
       GOLANGCI_LINT_VERSION: v2.15.0
     cmds:
       - >
-        GITHUB_REF= dagger -sc "github.com/sagikazarmark/daggerverse/golangci-lint@${DAGGER_GOLANGCI_LINT_SHA} |
+        GITHUB_REF= dagger -sc "github.com/sagikazarmark/daggerverse/golangci-lint@${DAGGER_GOLANGCI_LINT_SHA} --version ${GOLANGCI_LINT_VERSION} |
         run . --config .golangci.yml | stdout"
     sources:
       - ./**/*.go
